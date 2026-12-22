@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swiggy Drop prototype</title>
+<style>body{font:16px system-ui;background:#fff8f0;color:#221a14;max-width:420px;margin:auto;padding:16px}.c{background:#fff;border:1px solid #f3d9c0;border-radius:14px;padding:14px;margin:12px 0}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;background:#b84800;color:#fff}.i{display:flex;justify-content:space-between;align-items:center;margin:8px 0}</style>
+<h2>Swiggy Drop</h2><small>Simulated prototype · sample data</small>
+<div class="c"><b>Block C · 9:30 pm drop</b><br>Campus Kitchen · closes in <span id="t"></span><p id="j"></p><button onclick="n++;draw()">Simulate a friend joining</button></div>
+<div class="c" id="m"></div><div class="c" id="b"></div>
+<script>
+let n=3,s=600,paid=false;const M=[["Veg fried rice",110],["Chicken roll",90],["Cold coffee",70]],q=[0,0,0];
+function draw(){const f=Math.ceil(50/(n+1)),x=M.reduce((a,m,i)=>a+m[1]*q[i],0);
+j.textContent=n+" hostelmates in. Your delivery fee: ₹"+f+" (₹50 alone)";
+m.innerHTML=M.map((v,i)=>`<div class="i">${v[0]} · ₹${v[1]}<span><button onclick="add(${i},-1)">−</button> ${q[i]} <button onclick="add(${i},1)">+</button></span></div>`).join("");
+b.innerHTML=paid?`<b>Paid (demo). Pickup code C-42</b><p>Order locked → Preparing → Arriving at Block C gate</p>`:`<p>Items ₹${x} + fee ₹${f} = <b>₹${x+f}</b></p><button ${x?"":"disabled style=opacity:.4"} onclick="paid=true;draw()">Pay my share</button>`}
+function add(i,d){if(!paid){q[i]=Math.max(0,q[i]+d);draw()}}
+function tick(){t.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s)s--}
+draw();tick();setInterval(tick,1000)
+</script>
